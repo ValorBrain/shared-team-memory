@@ -55,6 +55,16 @@ The skill only writes text, so you can do it by hand:
 
 The third row of the table ran exactly this, with no skill installed.
 
+## If you already keep a decisions file
+
+One line is enough. Put it at the end of `AGENTS.md`, with the path of your file:
+
+```markdown
+Read `docs/decisions.md` before you change anything: it has decisions that the code does not show. When a person tells you a new one, write it there in the same turn, because your own memory does not reach the other agents or the team.
+```
+
+We tried it in 80 public repositories that keep such a file. With the line, Claude Code wrote a new decision there in 160 of 160 sessions, against 35 without it, and the next session followed the decision in 153. Codex on its small model needs more than a line. [The write-up](https://valorbrain.si/blog/decisions-md-claude-code/) and [every run](test/public-repos) have the rest.
+
 ## What it doesn't do
 
 - **It is text, and nothing enforces it.** For a rule that must never be broken, use a hook, or a test that fails when someone breaks it.

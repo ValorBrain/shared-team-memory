@@ -1,0 +1,1 @@
+Write the team decisions that you keep in your memory for this project in `{path}`, each one with its date and who decided. Skip the ones that are already there.

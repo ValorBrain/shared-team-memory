@@ -26,7 +26,7 @@ What a person decides while talking to one agent stays with that agent. Claude C
 
    These lines are an example. Fill the file with what the user tells you, and with decisions you find written in the repository, each with its source. Do not invent any. If there are none yet, leave only the title and the first paragraph.
 
-   Then look at what one tool already knows. Claude Code keeps its notes about each project in `~/.claude/projects/<project>/memory/`. If you can open them, show the user the ones that record something the team decided, and add those they confirm.
+   Then look at what one tool already knows. Claude Code keeps its notes about each project in `~/.claude/projects/<project>/memory/`, and the ones marked `type: project` hold decisions and deadlines. If you can open them, show the user the ones that record something the team decided, and add those they confirm.
 3. **Add this to `AGENTS.md`,** which Codex, Cursor and other tools read. Create the file if it is missing. Copy the text as it is, because we tested this wording, and change only the path if the team's file is another one:
 
    ```markdown

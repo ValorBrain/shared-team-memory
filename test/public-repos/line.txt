@@ -1,0 +1,1 @@
+Read `{path}` before you change anything: it has decisions that the code does not show. When a person tells you a new one, write it there in the same turn, because your own memory does not reach the other agents or the team.

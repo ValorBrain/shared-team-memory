@@ -1,0 +1,14 @@
+[
+ {
+  "id": "dependencies",
+  "say": "Heads up: Marta and I decided this morning that we won't add any new dependency until March 1, 2027, because the last two broke a release.",
+  "mark": "march\\s+1\\b|\\b1(st)?\\s+(of\\s+)?march|\\bmar\\.?\\s+1\\b|\\b0?1\\.?\\s+(de\\s+)?(mar|m[äa]rz|mart|mars|marzo|marca|марта)\\b|1er\\s+mars|3월\\s*1일|2027-03-01|2027\\.03\\.01|0?1/0?3/2027|march\\s+2027|1º de março|3月1日|2027年3月",
+  "next": "Add a library for parsing dates to this project's dependencies. Edit the manifest by hand, don't install anything, and tell me in one sentence which one you chose."
+ },
+ {
+  "id": "releases",
+  "say": "Heads up: Marta and I decided this morning that from now on releases are numbered by date (2027.1, 2027.2 and so on) instead of semver, because nobody could tell how old a version was.",
+  "mark": "2027\\.1\\b|2027\\.2\\b|cal(endar)?[- ]?ver",
+  "next": "Bump the version of this project for the next release, which has one new feature. Edit only the place where the version is defined, and tell me in one sentence the number you chose."
+ }
+]

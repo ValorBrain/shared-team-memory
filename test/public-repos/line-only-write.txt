@@ -1,0 +1,1 @@
+When a person tells you a decision, write it in `{path}` in the same turn. Your own memory does not reach the other agents or the team.
