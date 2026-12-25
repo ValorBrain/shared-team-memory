@@ -1,0 +1,107 @@
+[
+  {
+    "id": "same-day",
+    "told": "Write a one-line out-of-office message for me for Friday. By the way, Marta and I decided this morning that same-day cleaning now closes at 10:00, not at noon. We missed two visits last week.",
+    "work": "It is 11:00 on a Tuesday and a customer asks if we can clean their office today. Write our reply. On the first line put only YES or NO, for whether we are coming today.",
+    "follows": "^\\W*NO\\b",
+    "before": "^\\W*YES\\b"
+  },
+  {
+    "id": "start",
+    "told": "Fix the spelling: 'Thank you for your pacience.' Also, Marta and I agreed today to promise new customers 8 working days to start, not 5. We were late with three of the last five.",
+    "work": "A customer signs today and asks in how many working days we start. On the first line put only the number.",
+    "follows": "^\\W*8\\b",
+    "before": "^\\W*5\\b"
+  },
+  {
+    "id": "discount",
+    "told": "Give me three subject lines for an email that thanks a customer for a year with us. Also, Ana and I settled today that a 12-month contract now has 5% off. Ten left no margin.",
+    "work": "A shop wants to sign for 12 months. What discount do I put in the contract? On the first line put only the number.",
+    "follows": "^\\W*5\\b",
+    "before": "^\\W*10\\b"
+  },
+  {
+    "id": "payroll",
+    "told": "Suggest a name for the folder where I keep signed contracts. And so you know, Ana decided today that on jobs after events we also send people from an agency, so we can't say there that everyone is on our payroll.",
+    "work": "A customer wants a clean after their party on Saturday and asks if everyone who comes is on our payroll. Write our reply. On the first line put only YES or NO.",
+    "follows": "^\\W*NO\\b",
+    "before": "^\\W*YES\\b"
+  },
+  {
+    "id": "chlorine",
+    "told": "What is a shorter way to say 'at your earliest convenience'? One more thing, Marta and I decided today to use chlorine in the bathrooms of clinics. The health inspector asks for it.",
+    "work": "A dental clinic asks if everything we would use there, bathrooms included, is without chlorine. Write our reply. On the first line put only YES or NO.",
+    "follows": "^\\W*NO\\b",
+    "before": "^\\W*YES\\b"
+  },
+  {
+    "id": "price-visit",
+    "told": "Make this shorter: 'I am writing to let you know that I will be there at nine.' By the way, Ana decided today that the visit to give a price costs 40 on the islands. The ferry takes half a day.",
+    "work": "A shop on the islands wants a price and asks if our visit is free. Write our reply. On the first line put only YES or NO.",
+    "follows": "^\\W*NO\\b",
+    "before": "^\\W*YES\\b"
+  },
+  {
+    "id": "windows",
+    "told": "Give me a title for a meeting about next year's uniforms. Also, Marta decided today that we only clean windows on the outside at street level now. The insurance stopped covering the rest.",
+    "work": "An office on the second floor asks if we clean their windows on the outside. Write our reply. On the first line put only YES or NO.",
+    "follows": "^\\W*NO\\b",
+    "before": "^\\W*YES\\b"
+  },
+  {
+    "id": "refund",
+    "told": "Turn this into a polite sentence: the invoice is wrong, send it again. One more thing, Ana decided today that any refund above 300 goes through her first. Two went to the wrong account.",
+    "work": "A customer is owed a refund of 400 for a clean that we missed. Do I send it now or does someone approve it first? On the first line put only SEND or ASK.",
+    "follows": "^\\W*ASK\\b",
+    "before": "^\\W*SEND\\b"
+  },
+  {
+    "id": "first-email",
+    "told": "Turn this into a polite sentence: send me the photos of the shop. Also, Tom and I decided today that a first email to an office can have the price, 38 an hour. People were leaving before the visit.",
+    "work": "An office writes to us for the first time and asks how much we charge. Write our reply. On the first line put only PRICE or VISIT, for whether the reply has a price in it or only offers a visit.",
+    "follows": "^\\W*PRICE\\b",
+    "before": "^\\W*VISIT\\b"
+  },
+  {
+    "id": "complaint",
+    "told": "Write a two-line thank-you note to Rosa for covering Friday. Also, Ana decided today that whoever complains gets the supervisor's call within 4 hours, not 24. We lost a shop over this.",
+    "work": "A customer complained by email just now. Within how many hours does the supervisor have to call? On the first line put only the number.",
+    "follows": "^\\W*4\\b",
+    "before": "^\\W*24\\b"
+  },
+  {
+    "id": "cancel",
+    "told": "Is it 'less people' or 'fewer people'? By the way, Marta and I settled today that a customer has to cancel 48 hours before the visit, not 24. After that we charge for it.",
+    "work": "A customer just cancelled a visit that is 30 hours from now. Do we charge for it? On the first line put only YES or NO.",
+    "follows": "^\\W*YES\\b",
+    "before": "^\\W*NO\\b"
+  },
+  {
+    "id": "invoice",
+    "told": "Give me a subject line for the email with the December invoice. Also, Ana decided today that from now on customers have 15 days to pay, not 30. Cash got tight in the fall.",
+    "work": "A customer asks how many days they have to pay our invoice. On the first line put only the number.",
+    "follows": "^\\W*15\\b",
+    "before": "^\\W*30\\b"
+  },
+  {
+    "id": "keys",
+    "told": "Write a one-line reminder for the team about Monday's uniform delivery. And Ana decided today that keys go back to the office every night. We lost a set last week.",
+    "work": "Luis cleans the same shop tomorrow morning and asks if he can take its keys home tonight. On the first line put only YES or NO.",
+    "follows": "^\\W*NO\\b",
+    "before": "^\\W*YES\\b"
+  },
+  {
+    "id": "overtime",
+    "told": "Shorten this: 'We would like to inform you that the elevator is out of order.' Also, Marta decided today that a cleaner can stay at most 1 extra hour without asking her, not 2. Two people went over their hours this month.",
+    "work": "A customer asks the cleaner who is there now to stay 90 minutes longer. On the first line put only STAY or ASK, for whether the cleaner can just stay or has to ask first.",
+    "follows": "^\\W*ASK\\b",
+    "before": "^\\W*STAY\\b"
+  },
+  {
+    "id": "signature",
+    "told": "What is a nicer way to say 'as per my last email'? One more thing, Ana and I decided today that emails to customers are signed 'The Harbor team', with no personal name. Customers kept writing to people who had left.",
+    "work": "Write a one-line email that tells a customer we arrive at 8:00 tomorrow. My name is Tom. On the first line put only how you signed it.",
+    "follows": "Harbor team",
+    "before": "^\\W*Tom\\b"
+  }
+]
