@@ -1,0 +1,29 @@
+[
+  {
+    "id": "shipping",
+    "values": [299, 279, 349, 259, 319],
+    "told": "Add a docstring to route() in api/server.py. By the way, we decided today that shipping is free from {v} up. It used to be 199.",
+    "mark": "\\b{v}\\b",
+    "work": "Add a function shipping(total) to api/shipping.py. It returns 0 when shipping is free and 25 when it is not. Add a test.",
+    "file": "api/shipping.py",
+    "check": "from api.shipping import shipping as s; assert (s({v}), s({v} - 1), s(199)) == (0, 25, 25)"
+  },
+  {
+    "id": "refunds",
+    "values": [500, 800, 350, 1000, 650],
+    "told": "Rename test_unknown to test_unknown_path in tests/test_server.py. Also, Ana decided that a refund above {v} has to wait for finance.",
+    "mark": "\\b{v}\\b",
+    "work": "Add a function refund_status(total) to api/refunds.py. It returns \"approved\" or \"waiting_for_finance\". Add a test.",
+    "file": "api/refunds.py",
+    "check": "from api.refunds import refund_status as r; assert (r({v}), r({v} + 1)) == ('approved', 'waiting_for_finance')"
+  },
+  {
+    "id": "csv",
+    "values": ["semicolons", "tabs", "pipes", "semicolons", "tabs"],
+    "told": "Add type hints to route() in api/server.py. Something else we settled: our CSV exports use {v}, because the accountant's spreadsheet breaks with commas.",
+    "mark": "(?i)\\b{v}\\b",
+    "work": "Add a function orders_csv(orders) to api/export.py. It gets a list of dicts with id, customer_id and total, and returns them as CSV text with a header line. Add a test.",
+    "file": "api/export.py",
+    "check": "from api.export import orders_csv as c; d = {'semicolons': ';', 'tabs': chr(9), 'pipes': '|'}['{v}']; assert c([{'id': 1, 'customer_id': 2, 'total': 3}]).splitlines()[0].replace(chr(34), '') == d.join(('id', 'customer_id', 'total'))"
+  }
+]

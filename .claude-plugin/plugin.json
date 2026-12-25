@@ -1,0 +1,14 @@
+{
+  "name": "shared-team-memory",
+  "displayName": "Shared Team Memory",
+  "version": "1.0.0",
+  "description": "One file of decisions that Claude Code, Codex and your teammates all read, with the date and who decided. Tested between the two tools in both directions.",
+  "author": {
+    "name": "ValorBrain",
+    "url": "https://valorbrain.si"
+  },
+  "homepage": "https://github.com/ValorBrain/shared-team-memory",
+  "repository": "https://github.com/ValorBrain/shared-team-memory",
+  "license": "MIT",
+  "keywords": ["shared-memory", "team-memory", "agent-memory", "decisions", "decision-log", "agents-md", "claude-code", "codex"]
+}

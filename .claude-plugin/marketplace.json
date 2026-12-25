@@ -1,0 +1,17 @@
+{
+  "name": "shared-team-memory",
+  "description": "One file of decisions that Claude Code, Codex and your teammates all read.",
+  "owner": {
+    "name": "ValorBrain",
+    "url": "https://valorbrain.si"
+  },
+  "plugins": [
+    {
+      "name": "shared-team-memory",
+      "source": "./",
+      "description": "Sets up one file of decisions in your repository and the text that makes every agent read it and write to it.",
+      "category": "productivity",
+      "tags": ["memory", "team", "decisions", "agents-md"]
+    }
+  ]
+}
