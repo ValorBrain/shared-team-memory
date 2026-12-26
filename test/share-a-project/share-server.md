@@ -1,0 +1,1 @@
+My teammates will work on this project too, each in a project of their own. Save what they need in ValorBrain: the goal, how we work, each thing that is decided, with the date and who decided, what is in progress and who has it, and what we tried that didn't work. Leave out what is only about me, and what is private about someone.

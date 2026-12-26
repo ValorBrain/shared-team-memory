@@ -26,6 +26,12 @@ With the file, Claude Code also knew what to leave out. We mentioned an idea tha
 
 [The guide](https://valorbrain.si/blog/share-memory-between-claude-code-and-codex/) tells what the second agent did without the decision. [`test/`](test) has the script, the decisions and every run.
 
+To see it in your own repository first, play [Telephone](https://github.com/ValorBrain/agent-telephone). It tells one agent a decision, gives the next one work that depends on it, and shows you both answers, in less than a minute and in temporary copies:
+
+```bash
+npx @valorbrain/cli telephone
+```
+
 ## Without the skill
 
 The skill only writes text, so you can do it by hand:
@@ -64,6 +70,18 @@ Read `docs/decisions.md` before you change anything: it has decisions that the c
 ```
 
 We tried it in 80 public repositories that keep such a file. With the line, Claude Code wrote a new decision there in 160 of 160 sessions, against 35 without it, and the next session followed the decision in 153. Codex on its small model needs more than a line. [The write-up](https://valorbrain.si/blog/decisions-md-claude-code/) and [every run](test/public-repos) have the rest.
+
+## Hand a whole Claude project to a teammate
+
+The new Claude projects belong to the person who creates them, and can't be shared for now. If your project has a repository, one message hands over what it knows. Send it in your project, and merge what Claude writes:
+
+```text
+My teammates will work on this project too, each in a project of their own. Write what they need in `docs/project.md`: the goal, how we work, what is decided, with the date and who decided, what is in progress and who has it, and what we tried that didn't work. Leave out what is only about me, and what is private about someone. Then put this line at the end of `CLAUDE.md`:
+
+Read `docs/project.md` before you start. When a person tells you a decision, write it there in the same turn, with the date and who decided: your own memory does not reach the rest of the team.
+```
+
+Your teammate creates a project with the same repository. In our test their Claude got 10 of 10 questions about the project right, against 0 of 10 without the message, and a decision that they made next reached the first person's Claude 3 times out of 3. [`test/share-a-project`](test/share-a-project) has every answer.
 
 ## What it doesn't do
 

@@ -1,0 +1,4 @@
+- [Launch plan](launch-plan.md): dates, prices, budget and who has what
+- [Decisions](decisions.md): what we settled, with who and when
+- [Suppliers](suppliers.md): who we buy from and the terms
+- [Ana](ana.md): how Ana works, and what she told me about herself
