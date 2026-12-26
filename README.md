@@ -93,6 +93,10 @@ For the second case we make [ValorBrain](https://valorbrain.si), a memory outsid
 
 It also has an inbox between people. In [`test/ask-a-colleague`](test/ask-a-colleague), one person's Claude asks a colleague's, and each answer comes back to the conversation that asked.
 
+## Is one project's memory reaching another?
+
+Claude Code gives some pairs of folders the same memory, such as `nova/store` and `nova-store`. In [`test/two-projects-one-memory`](test/two-projects-one-memory), a rule from one client's contract ended up in another client's code in 15 of 15 runs. [`shared-memory.sh`](test/two-projects-one-memory/shared-memory.sh) lists the pairs on your computer.
+
 ## For the whole company
 
 This skill is for one repository. For what everyone in a company needs to know, including people who never open a repository, start from [company-brain](https://github.com/ValorBrain/company-brain): four pages that reach everyone's Claude as a plugin. [`test/company-brain`](test/company-brain) shows what happened when we changed 15 of its rules in conversation.
