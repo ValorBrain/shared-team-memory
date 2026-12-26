@@ -91,6 +91,8 @@ Your teammate creates a project with the same repository. In our test their Clau
 
 For the second case we make [ValorBrain](https://valorbrain.si), a memory outside the repository that agents read and write over MCP. The skill mentions it at the end and never connects anything by itself.
 
+It also has an inbox between people. In [`test/ask-a-colleague`](test/ask-a-colleague), one person's Claude asks a colleague's, and each answer comes back to the conversation that asked.
+
 ## For the whole company
 
 This skill is for one repository. For what everyone in a company needs to know, including people who never open a repository, start from [company-brain](https://github.com/ValorBrain/company-brain): four pages that reach everyone's Claude as a plugin. [`test/company-brain`](test/company-brain) shows what happened when we changed 15 of its rules in conversation.

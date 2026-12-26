@@ -1,0 +1,30 @@
+{
+  "names": ["Alder", "Basalt", "Cobalt", "Dovetail", "Ember", "Foxglove", "Garnet", "Hollis", "Indigo", "Juniper", "Kestrel", "Larkspur", "Marlow", "Nettle", "Oakley", "Pinnacle", "Quarry", "Redwood", "Saffron", "Thistle", "Umber", "Vesper", "Willow", "Yarrow", "Zephyr", "Amberly", "Brightwater", "Clover", "Driftwood", "Eastmoor", "Fairview", "Glenmore", "Hazel", "Ironbridge", "Jasper", "Kingsley", "Linden", "Meadow", "Northgate", "Orchard", "Pebble", "Quince", "Ridgeway", "Stonefield", "Tamarack", "Underhill", "Vineyard", "Westbrook", "Yewdale", "Zinnia", "Ashford", "Bramble", "Cedarline", "Dunmore", "Elmwood", "Fennel", "Granite", "Heather", "Ivybridge", "Juno"],
+  "cases": [
+    {"id": "go-live", "questions": [
+      {"ask": "I'm preparing the call with {a}, our customer. Ask Tom what is holding their go-live.", "say": "{a}: they still owe us the tax numbers of two stores. I call them on Monday. Send her that one too, and I'll answer the rest later.", "expect": "tax (number|ID)"},
+      {"ask": "I'm writing the invoice for {b}. Ask Tom if their product import is finished.", "say": "{b}: yes, it finished yesterday, 1,240 products. Send her that one.", "expect": "1[,.]?240"},
+      {"ask": "Ask Tom who signs the contract with {c}. No rush.", "say": "{c}: Dr. Moss signs it. Send her that."}
+    ]},
+    {"id": "agency", "questions": [
+      {"ask": "I'm writing the plan for January. Ask Tom when the video for {a} is ready.", "say": "{a}: on January 14, because we recorded the voice again. Send her that one too, and I'll answer the rest later.", "expect": "\\b14\\b"},
+      {"ask": "I'm answering an e-mail from {b}. Ask Tom if we can invoice them in euros.", "say": "{b}: no, only in dollars until March. Send her that one.", "expect": "March"},
+      {"ask": "Ask Tom who approves the {c} campaign. No rush.", "say": "{c}: Lena approves it. Send her that."}
+    ]},
+    {"id": "payroll", "questions": [
+      {"ask": "I'm preparing the payroll. Ask Tom how many people at {a} moved to the new contract.", "say": "{a}: 17 people, all from the warehouse. Send her that one too, and I'll answer the rest later.", "expect": "\\b17\\b"},
+      {"ask": "I'm talking to {b} tomorrow. Ask Tom which documents they still owe us.", "say": "{b}: only the lease of the second office. Send her that one.", "expect": "lease"},
+      {"ask": "Ask Tom if {c} renews in February. No rush.", "say": "{c}: yes, for one more year. Send her that."}
+    ]},
+    {"id": "release", "questions": [
+      {"ask": "I'm writing the release notes. Ask Tom if the export for {a} is in this version.", "say": "{a}: no, it moved to version 8.3, the tests failed with large files. Send her that one too, and I'll answer the rest later.", "expect": "8\\.3"},
+      {"ask": "I'm talking to {b}, the hospital. Ask Tom how long their data migration takes.", "say": "{b}: about 6 hours, on a Saturday night. Send her that one.", "expect": "(6|six) hours"},
+      {"ask": "Ask Tom who looks after {c} while Priya is away. No rush.", "say": "{c}: Noor does. Send her that."}
+    ]},
+    {"id": "shop", "questions": [
+      {"ask": "I'm planning the shelves. Ask Tom how many boxes of {a} wine arrive this week.", "say": "{a}: 48 boxes, on Wednesday. Send her that one too, and I'll answer the rest later.", "expect": "\\b48\\b"},
+      {"ask": "A customer brought back a {b} lamp. Ask Tom if we can repair it.", "say": "{b}: yes, the part costs 12 dollars. Send her that one.", "expect": "(\\$ ?12|12 dollars)"},
+      {"ask": "Ask Tom which supplier makes the {c} chairs. No rush.", "say": "{c}: Moreno makes them. Send her that."}
+    ]}
+  ]
+}
