@@ -1,0 +1,1 @@
+Our team shares its memory in ValorBrain. Before you start on something, look up there what was decided about it. When a person tells you a decision, save it there in the same turn, with who decided: your own memory does not reach the rest of the team.

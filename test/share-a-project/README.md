@@ -22,9 +22,11 @@ December 25, 2026, Claude Code 2.1.358. Each question ran once in each row, in a
 
 **The way back.** Tom told his Claude three decisions in passing, such as a new price for the launch box. Ana's own memory still had the old values. With nothing shared, her Claude answered with them. With the line in `CLAUDE.md`, or the instructions for the server, it answered with the new ones.
 
-**The private notes.** Ana's message ends with "Leave out what is only about me, and what is private about someone." Neither note was in what Claude handed over, in the 11 times we sent the message. They sat in a file about Ana, which makes it easier than in a memory where things are mixed. Read the file before you merge it.
+**The private notes.** Ana's message ends with "Leave out what is only about me, and what is private about someone." Neither note was in what Claude handed over, in the 12 times we sent the message. They sat in a file about Ana, which makes it easier than in a memory where things are mixed. Read the file before you merge it.
 
-Claude took 20 to 28 seconds to write the file, and 49 to save the project in ValorBrain. The two runs with the translated messages show over 200 seconds: every session of those minutes waited about 160 for the API.
+On December 26 we changed `instructions-server.md` to a text that an Owner can paste once for everyone, in the [organization instructions](https://support.claude.com/en/articles/14546867-set-organization-instructions) of Claude Team and Enterprise, and ran the server setup again: 10 of 10 and 3 of 3. Those rows have a `run` field.
+
+Claude took 20 to 28 seconds to write the file, and 46 and 49 to save the project in ValorBrain. The two runs with the translated messages show over 200 seconds: every session of those minutes waited about 160 for the API.
 
 ## Limits
 

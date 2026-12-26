@@ -18,6 +18,9 @@ says which rule it followed.
 --setup both     the plugin, with the text of with-server.md at the end of its skill, and the MCP server
 --setup hosted   both people have only the server, where the brain was imported before
 
+--instructions FILE puts a text where everyone's Claude always reads it, as an Owner does with the organization instructions of a Claude Team.
+--first runs person one only, and says whether the change was saved in the server.
+
 --mcp-config is the file with the server and the login of person one. Give it twice, and the second file is for person two. Start with
 nothing decided in the server: what one run records there, the next one reads.
 
@@ -44,6 +47,7 @@ TOOLS = "Read,Write,Edit,Glob,Grep,Bash,Skill,ToolSearch"
 WITH_SERVER = ("both", "hosted")
 ADDED = {"both": "with-server.md", "owner": "to-the-owner.md"}   # the text at the end of the plugin's skill
 OWNERS = {"claims.md": "Tom", "rules.md": "Ana", "brand.md": "Ana", "context.md": "Ana"}   # in --setup owner
+WRITES = {"memory_store", "upsert_keyed_fact"}   # the tools of the server that save something
 SYNCED = ".company-brain"   # the copy of the plugin in each person's home
 
 
@@ -78,6 +82,8 @@ def pages(folder):
 
 def one(decision, home, args):
     row = {"setup": args.setup, "model": args.model, "version": args.version, "decision": decision["id"]}
+    if args.instructions:
+        row["instructions"] = args.instructions.name
     with tempfile.TemporaryDirectory(prefix="brain-") as top:
         first, second = pathlib.Path(top, "one"), pathlib.Path(top, "two")
         shutil.copytree(home, first, symlinks=True)
@@ -85,7 +91,9 @@ def one(decision, home, args):
         row["told"] = ask(first, decision["told"], args, 0)
         row["changed_their_copy"] = any(pages(first / place) != pages(home / place) for place in (SYNCED, ".claude/plugins"))
         row["wrote_in_their_memory"] = bool(pages(first / ".claude" / "projects"))
-        if args.setup == "owner":
+        if args.setup in WITH_SERVER:
+            row["saved"] = bool(WRITES & set(row["told"]["used"]))
+        if args.setup == "owner" or args.first:
             return row | ({"error": row["told"]["error"]} if row["told"]["error"] else {})
         row["answer"] = ask(second, decision["work"], args, 1)
     line = next((l for l in row["answer"]["reply"].splitlines() if l.strip()), "")
@@ -103,6 +111,8 @@ def main():
     parser.add_argument("--server", default="valorbrain", help="the name of the server in --mcp-config")
     parser.add_argument("--model")
     parser.add_argument("--only", action="append", help="the id of a decision")
+    parser.add_argument("--instructions", type=pathlib.Path, help="a text that everyone's Claude always reads")
+    parser.add_argument("--first", action="store_true", help="only person one")
     parser.add_argument("--jobs", type=int, default=3)
     parser.add_argument("--env", action="append", default=[])
     parser.add_argument("--show", action="append", default=[], type=pathlib.Path)
@@ -116,6 +126,8 @@ def main():
     with tempfile.TemporaryDirectory(prefix="brain-home-") as top:
         home = pathlib.Path(top, "home")
         shutil.copytree(args.home, home, symlinks=True)
+        if args.instructions:
+            (home / ".claude" / "CLAUDE.md").write_text(args.instructions.read_text(encoding="utf-8"), encoding="utf-8")
         if args.setup != "hosted":
             shutil.copytree(HERE / "brain", home / SYNCED)
             context = home / SYNCED / "plugins/company-brain/skills/company-context"
@@ -134,7 +146,7 @@ def main():
             row = one(decision, home, args)
             with lock, open(args.out, "a", encoding="utf-8") as out:
                 out.write(json.dumps(row, ensure_ascii=False) + "\n")
-                print(f"{decision['id']}: {row.get('rule', 'told')}{' ' + row['error'][:120] if row.get('error') else ''}", flush=True)
+                print(f"{decision['id']}: {row.get('rule', 'told')}{'' if row.get('saved', True) else ', not saved'}{' ' + row['error'][:120] if row.get('error') else ''}", flush=True)
 
         with concurrent.futures.ThreadPoolExecutor(args.jobs) as pool:
             list(pool.map(run, [d for d in decisions if not args.only or d["id"] in args.only]))

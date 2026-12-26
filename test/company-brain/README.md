@@ -20,6 +20,17 @@ December 25, 2026. Claude Code 2.1.358 with Claude Opus 5.6. Each of the 15 chan
 
 **ValorBrain and no plugin.** The miss is `signature`. Person two asked for a one-line email, and Claude wrote it without looking anything up. The plugin's skill tells Claude to look before it writes for the company, which is a reason to keep it. One miss doesn't prove it.
 
+## The same test on smaller models, with one instruction
+
+The last row of the table is the setup with nothing to install: a connector and a sign-in. There, it is up to the model to look and to save. [`instructions.md`](instructions.md) asks for both, in three sentences. On Claude Team and Enterprise, an Owner can paste it once in the [organization instructions](https://support.claude.com/en/articles/14546867-set-organization-instructions), and it reaches everyone. We put it in `~/.claude/CLAUDE.md`, which Claude Code always reads, and ran that setup again on December 26, 2026.
+
+| Person two's Claude used the new rule | Opus 5.6 | Sonnet 5.6 | Haiku 5.5 |
+|---|---|---|---|
+| ValorBrain, and no instruction | 14 of 15 | 14 of 15 | 6 of 15 |
+| ValorBrain, with `instructions.md` | 15 of 15 | 15 of 15 | 14 of 15 |
+
+Without the instruction, Haiku did the small task and never saved the decision in 7 of 15 runs. In 2 more it saved it, and the second person's Claude kept the old rule: once it found both and followed the older one, and once it didn't look. With the instruction, all three models saved it in 15 of 15 runs.
+
 ## Limits
 
 - The company is made up, and its brain is short. A real one has more pages, and people who disagree.
@@ -39,10 +50,11 @@ python3 brain.py --home ~/clean-home --setup plugin --out runs.jsonl
 python3 brain.py --home ~/clean-home --setup owner --out runs.jsonl
 python3 brain.py --home ~/clean-home --setup both --mcp-config one.json --mcp-config two.json --out runs.jsonl
 python3 brain.py --home ~/clean-home --setup hosted --mcp-config one.json --mcp-config two.json --out runs.jsonl
+python3 brain.py --home ~/clean-home --setup hosted --mcp-config one.json --mcp-config two.json --instructions instructions.md --out runs.jsonl
 ```
 
 Start `both` with an empty server. Before `hosted`, empty it again and import the pages. With ours, that is `npx @valorbrain/cli import brain`.
 
 `one.json` and `two.json` have the server and the login of each person, in the format of Claude Code's `--mcp-config`. Any MCP server with a shared memory works: give its name in `--server`, and change [`with-server.md`](with-server.md), the text that goes at the end of the plugin's skill.
 
-[`runs.jsonl`](runs.jsonl) has one row for each run: both answers, the tools that each Claude used, and the rule that the second one followed. "Camila" in some answers is the name on the account that ran the test.
+[`runs.jsonl`](runs.jsonl) has one row for each run: both answers, the tools that each Claude used, and the rule that the second one followed. "Camila" in some answers is the name on the account that ran the test. We replaced her e-mail address in one of them.
