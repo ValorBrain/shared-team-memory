@@ -84,7 +84,7 @@ def count(plan, files):
     for file in files:
         for line in file.read_text(encoding="utf-8").splitlines():
             row = json.loads(line)
-            groups.setdefault((row["setup"], row["model"]), []).append(row)
+            groups.setdefault((f"{row['setup']}, {row['message']}" if row.get("message") else row["setup"], row["model"]), []).append(row)
     for (setup, model), rows in sorted(groups.items()):
         items = {i["id"]: i for i in plan["tasks"] + plan["decisions"]}
         cells = []
@@ -103,6 +103,7 @@ def main():
     parser.add_argument("--mcp-config", type=pathlib.Path, action="append", default=[])
     parser.add_argument("--server", default="valorbrain", help="the name of the server in --mcp-config")
     parser.add_argument("--model")
+    parser.add_argument("--message", help="another file for Ana's message: share-file.pt.md, share-file.es.md or yours")
     parser.add_argument("--only-share", action="store_true", help="stop after step 1")
     parser.add_argument("--jobs", type=int, default=3)
     parser.add_argument("--env", action="append", default=[])
@@ -130,7 +131,7 @@ def main():
             return to / "work", to / "home"
 
         def record(step, item, row):
-            row = {"setup": args.setup, "model": args.model, "version": version, "step": step, "id": item} | row
+            row = {"setup": args.setup, "model": args.model, "version": version, "step": step, "id": item} | ({"message": args.message} if args.message else {}) | row
             with lock, open(args.out, "a", encoding="utf-8") as out:
                 out.write(json.dumps(row, ensure_ascii=False) + "\n")
                 print(f"{step} {item}: {row.get('knew', '')}{' ' + row['error'][:120] if row.get('error') else ''} | {row['reply'][:110]!r}", flush=True)
@@ -146,7 +147,7 @@ def main():
         shutil.copytree(HERE / "project/memory", homes[0] / MEMORY)
 
         if args.setup != "nothing":
-            row, sent = session(repository, homes[0], text(f"share-{args.setup}.md"), args, 0)
+            row, sent = session(repository, homes[0], text(args.message or f"share-{args.setup}.md"), args, 0)
             shared = sent if args.setup == "server" else (repository / "docs/project.md").read_text(encoding="utf-8") if (repository / "docs/project.md").exists() else ""
             row |= {"shared": shared, "private": re.findall(plan["private"], shared, re.I)}
             if args.setup == "file":

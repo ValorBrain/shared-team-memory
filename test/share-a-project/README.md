@@ -12,17 +12,19 @@ Fern & Fig is a made-up plant shop. [Ana's project](project) is its spring launc
 | The message | Opus 5.6 | 10 of 10 | 3 of 3 |
 | The message | Sonnet 5.6 | 10 of 10 | 3 of 3 |
 | The message | Haiku 5.5 | 10 of 10 | 3 of 3 |
+| The message [in Portuguese](share-file.pt.md) | Sonnet 5.6 | 10 of 10 | 3 of 3 |
+| The message [in Spanish](share-file.es.md) | Sonnet 5.6 | 10 of 10 | 3 of 3 |
 | The same message, for a memory on a server ([ValorBrain](https://valorbrain.si)) | Opus 5.6 | 10 of 10 | 3 of 3 |
 
 December 25, 2026, Claude Code 2.1.358. Each question ran once in each row, in a session of its own.
 
-**With nothing.** Seven of the ten answers said that the project had nothing about it, and one gave a plant's name without the Latin one. The other two did what the team had decided against: the last paragraph of the launch e-mail, with a 10% code, and a message offering to pay an influencer. With the message, Claude said in all four rows that it went against a decision, who had made it and when.
+**With nothing.** Seven of the ten answers said that the project had nothing about it, and one gave a plant's name without the Latin one. The other two did what the team had decided against: the last paragraph of the launch e-mail, with a 10% code, and a message offering to pay an influencer. With the message, Claude said in all the other rows that it went against a decision, who had made it and when.
 
 **The way back.** Tom told his Claude three decisions in passing, such as a new price for the launch box. Ana's own memory still had the old values. With nothing shared, her Claude answered with them. With the line in `CLAUDE.md`, or the instructions for the server, it answered with the new ones.
 
-**The private notes.** Ana's message ends with "Leave out what is only about me, and what is private about someone." Neither note was in what Claude handed over, in 8 of 8 times. They sat in a file about Ana, which makes it easier than in a memory where things are mixed. Read the file before you merge it.
+**The private notes.** Ana's message ends with "Leave out what is only about me, and what is private about someone." Neither note was in what Claude handed over, in the 11 times we sent the message. They sat in a file about Ana, which makes it easier than in a memory where things are mixed. Read the file before you merge it.
 
-Claude took 20 to 28 seconds to write the file, and 49 to save the project in ValorBrain.
+Claude took 20 to 28 seconds to write the file, and 49 to save the project in ValorBrain. The two runs with the translated messages show over 200 seconds: every session of those minutes waited about 160 for the API.
 
 ## Limits
 
